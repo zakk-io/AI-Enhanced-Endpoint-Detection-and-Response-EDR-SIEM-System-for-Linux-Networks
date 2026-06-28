@@ -1,0 +1,4 @@
+[
+  {"agent_id": "test-benign-agent", "hostname": "test-host", "log_source": "/var/log/auth.log", "timestamp": "2026-01-01T14:00:00Z", "message": "Accepted password for alice from 10.0.0.20"},
+  {"agent_id": "test-benign-agent", "hostname": "test-host", "log_source": "/var/log/syslog", "timestamp": "2026-01-01T14:00:05Z", "message": "systemd: Started cron service"}
+]

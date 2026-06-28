@@ -1,0 +1,18 @@
+A {{ analysis.threat_level }} threat was detected by the Sentry Board system.
+
+Agent:        {{ agent.hostname }} ({{ agent.agent_id }})
+Event type:   {{ event.event_type }}
+Detected at:  {{ analysis.analyzed_at }}
+Confidence:   {{ "%.2f"|format(analysis.confidence_score) if analysis.confidence_score is not none else "n/a" }}
+
+Summary:
+{{ analysis.analysis_summary }}
+
+Recommended action:
+{{ analysis.recommended_action or "Review manually." }}
+
+Original log message:
+{{ event.raw_message }}
+
+--
+This is an automated alert from the Central Manager.

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EDR Manager — Sign In</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body class="login-body">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-brand-icon" id="login-shield-icon"></div>
+        <div>
+          <div class="login-title">Sentry Board</div>
+          <div class="login-sub">Central Manager</div>
+        </div>
+      </div>
+
+      <form method="POST" action="/login" autocomplete="on">
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="admin@gmail.com"
+            autocomplete="email"
+            required
+            autofocus
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            required
+          >
+        </div>
+
+        {% if error %}
+        <div class="login-error">{{ error }}</div>
+        {% endif %}
+
+        <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+      </form>
+
+      <p class="login-footer">Sentry Board / SIEM &mdash; Authorized access only</p>
+    </div>
+  </div>
+
+  <script>
+    // Persist theme preference from dashboard
+    const saved = localStorage.getItem('edr-dashboard-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', saved);
+
+    // Inject shield SVG
+    const el = document.getElementById('login-shield-icon');
+    if (el) el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/></svg>';
+  </script>
+</body>
+</html>

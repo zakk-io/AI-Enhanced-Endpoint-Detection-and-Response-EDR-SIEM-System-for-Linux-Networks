@@ -1,0 +1,32 @@
+# EDR Endpoint Agent configuration.
+# Copy to agent.conf and adjust for this host:
+#   cp config/agent.conf.example config/agent.conf
+
+# Must be unique per host; this is how the manager identifies the agent.
+agent_id=agent001
+
+# Where the Central Manager's TCP receiver is listening.
+manager_host=127.0.0.1
+manager_port=9000
+
+# Comma-separated list of files to watch. Each must match an entry in
+# the manager's ALLOWED_LOG_SOURCES (see manager/.env.example).
+# For real shell-command monitoring, point this at your real
+# ~/.bash_history (adjust the path for your own home directory) and add
+# `PROMPT_COMMAND="history -a"` to ~/.bashrc so bash flushes it
+# immediately instead of only at shell exit - see docs/full-system-test-guide.md
+# Part 0/Part 4.
+log_sources=/var/log/auth.log,/home/mozakk/.bash_history
+
+# Real-time file-integrity monitoring (native inotify watch, see
+# agent/include/log_watcher.h) - the agent watches these files directly
+# and reports modifications on its own. Adjust per host. /etc/shadow
+# and /etc/sudoers are deliberately omitted by default: an unprivileged
+# agent process gets EACCES watching either (verified) - see
+# agent/README.md for the privilege/coverage tradeoff this implies.
+critical_files=/etc/passwd,/etc/hosts,/etc/crontab,/etc/ssh/sshd_config
+
+# Reconnect backoff: starts at the initial delay, doubles on each
+# consecutive failure, capped at the max delay.
+reconnect_initial_delay_seconds=1
+reconnect_max_delay_seconds=30

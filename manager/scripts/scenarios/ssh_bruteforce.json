@@ -1,0 +1,8 @@
+[
+  {"agent_id": "test-ssh-agent", "hostname": "test-host", "log_source": "/var/log/auth.log", "timestamp": "2026-01-01T10:00:00Z", "message": "Failed password for root from 203.0.113.50"},
+  {"agent_id": "test-ssh-agent", "hostname": "test-host", "log_source": "/var/log/auth.log", "timestamp": "2026-01-01T10:00:05Z", "message": "Failed password for root from 203.0.113.50"},
+  {"agent_id": "test-ssh-agent", "hostname": "test-host", "log_source": "/var/log/auth.log", "timestamp": "2026-01-01T10:00:10Z", "message": "Failed password for root from 203.0.113.50"},
+  {"agent_id": "test-ssh-agent", "hostname": "test-host", "log_source": "/var/log/auth.log", "timestamp": "2026-01-01T10:00:15Z", "message": "Failed password for root from 203.0.113.50"},
+  {"agent_id": "test-ssh-agent", "hostname": "test-host", "log_source": "/var/log/auth.log", "timestamp": "2026-01-01T10:00:20Z", "message": "Failed password for root from 203.0.113.50"},
+  {"agent_id": "test-ssh-agent", "hostname": "test-host", "log_source": "/var/log/auth.log", "timestamp": "2026-01-01T10:00:25Z", "message": "Accepted password for root from 203.0.113.50"}
+]

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EDR Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-icon" id="icon-shield"></span>
+      <div class="brand-text">
+        <h1>Sentry Board</h1>
+        <span class="brand-sub">Central Manager Dashboard</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <span class="health-pill" id="health-pill">
+        <span class="dot" id="health-dot"></span>
+        <span id="health-text">checking...</span>
+      </span>
+
+      <span class="health-pill ai-pill" id="ai-pill" title="AI Engine Status">
+        <span class="dot" id="ai-dot"></span>
+        <span id="ai-text">AI...</span>
+      </span>
+
+      <span class="updated-pill" id="updated-pill">
+        <span class="icon-sm" id="icon-refresh"></span>
+        <span id="last-updated">never</span>
+      </span>
+
+      <label class="switch" title="Auto-refresh every 10s">
+        <input type="checkbox" id="auto-refresh" checked>
+        <span class="switch-track"><span class="switch-thumb"></span></span>
+      </label>
+
+      <button class="btn btn-icon" id="refresh-now" title="Refresh now"><span class="icon-sm" id="icon-refresh-btn"></span></button>
+      <button class="btn btn-icon" id="theme-toggle" title="Toggle theme"><span class="icon-sm" id="icon-theme"></span></button>
+
+      <span class="user-pill">
+        <span class="icon-sm" id="icon-user"></span>
+        <span class="user-email">{{ user_email }}</span>
+      </span>
+      <button class="btn btn-danger" id="btn-clear-data" title="Delete all alerts, analysis results, and events">Clear Data</button>
+      <a href="/logout" class="btn btn-logout" title="Sign out">Sign out</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="summary-cards" class="cards"></section>
+
+    <!-- AI Analysis Stats -->
+    <section class="panel ai-stats-panel" id="ai-stats-panel" style="display:none">
+      <h2>
+        <span class="icon-sm" id="icon-ai-brain"></span>
+        AI Analysis Engine
+        <span class="hint" id="ai-model-hint"></span>
+        <button class="btn btn-ai-reanalyze" id="btn-reanalyze" title="Run AI on threats that fell back to rule-based">
+          <span class="icon-sm" id="icon-reanalyze"></span>
+          Re-analyze missed threats
+        </button>
+        <span id="reanalyze-status" class="reanalyze-status"></span>
+      </h2>
+      <div class="ai-stats-grid" id="ai-stats-grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="icon-sm" id="icon-server"></span> Agents</h2>
+      <div class="table-wrap">
+        <table id="agents-table">
+          <thead>
+            <tr><th>Agent ID</th><th>Hostname</th><th>IP Address</th><th>Status</th><th>Last Seen</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="icon-sm" id="icon-shield-alert"></span> Threat Feed <span class="hint">suspicious analysis results, AI- or rule-based</span></h2>
+      <div class="table-wrap">
+        <table id="threat-feed-table">
+          <thead>
+            <tr><th>Time</th><th>Agent</th><th>Source</th><th>Threat</th><th>Confidence</th><th>AI Summary</th><th>Recommended Action</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="icon-sm" id="icon-activity"></span> Recent Events <span class="hint">click a row for full analysis</span></h2>
+      <div class="filters">
+        <input type="text" id="filter-agent-id" placeholder="Filter by agent_id">
+        <select id="filter-threat-level">
+          <option value="">All threat levels</option>
+          <option value="none">none</option>
+          <option value="low">low</option>
+          <option value="medium">medium</option>
+          <option value="high">high</option>
+          <option value="critical">critical</option>
+        </select>
+        <button class="btn btn-primary" id="apply-event-filters">Apply</button>
+        <button class="btn" id="clear-event-filters">Clear</button>
+      </div>
+      <div class="table-wrap">
+        <table id="events-table">
+          <thead>
+            <tr><th></th><th>Time</th><th>Agent</th><th>Type</th><th>Threat</th><th>Message</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="icon-sm" id="icon-bell"></span> Recent Alerts</h2>
+      <div class="table-wrap">
+        <table id="alerts-table">
+          <thead>
+            <tr><th>Sent At</th><th>Target</th><th>Recipient</th><th>Type</th><th>Status</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

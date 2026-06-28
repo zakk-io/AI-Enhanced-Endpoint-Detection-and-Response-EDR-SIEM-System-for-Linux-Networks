@@ -1,0 +1,5 @@
+[
+  {"agent_id": "test-file-agent", "hostname": "test-host", "log_source": "file_integrity", "timestamp": "2026-01-01T13:00:00Z", "message": "Modified file: /etc/passwd"},
+  {"agent_id": "test-file-agent", "hostname": "test-host", "log_source": "file_integrity", "timestamp": "2026-01-01T13:00:05Z", "message": "Modified file: /etc/shadow"},
+  {"agent_id": "test-file-agent", "hostname": "test-host", "log_source": "file_integrity", "timestamp": "2026-01-01T13:00:10Z", "message": "Modified file: /etc/sudoers"}
+]
